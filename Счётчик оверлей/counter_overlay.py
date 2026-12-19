@@ -10,7 +10,10 @@ class CounterOverlay:
         # Оверлей: поверх всех окон, без рамки, прозрачный
         self.root.overrideredirect(True)
         self.root.attributes("-topmost", True)
-        self.opacity = 0.45
+        
+        # --- ИЗМЕНЕНО: прозрачность по умолчанию 100% (1.0) ---
+        self.opacity = 1.0 
+        
         self.root.attributes("-alpha", self.opacity)
         self.root.configure(bg="black")
 
@@ -90,6 +93,8 @@ class CounterOverlay:
             troughcolor="gray25", sliderlength=12,
             command=self.set_alpha
         )
+        
+        # Ползунок тоже ставим на максимум
         self.alpha_scale.set(self.opacity)
         self.alpha_scale.pack(side="left", fill="x", expand=True, padx=4)
 
